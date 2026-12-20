@@ -32,29 +32,26 @@ const rules: Rule[] = [
       return `${p.summary}\n\nRepo: ${p.repo}`;
     },
   },
-  {
-    keywords: ["expenseflow", "expense", "spendsmart"],
+  ...[
+    ["TruthLens", "truth lens", "shorts", "deepfake"],
+    ["Reading Faces", "cnn", "fer-2013", "expression", "mobilenet"],
+    ["KYC Pause", "kyc", "sms", "naive bayes"],
+  ].map(([name, ...aliases]) => ({
+    keywords: [name.toLowerCase(), ...aliases],
     answer: () => {
-      const p = k.projects.find((pr) => pr.name.includes("ExpenseFlow"))!;
-      return `${p.summary}\n\nRepo: ${p.repo}`;
+      const project = k.projects.find(p => p.name === name)!;
+      return project.summary + "\n\n" + project.repo;
     },
-  },
+  })),
   {
-    keywords: ["rogue tower", "game", "canvas"],
-    answer: () => {
-      const p = k.projects.find((pr) => pr.name.includes("Rogue"))!;
-      return `${p.summary}\n\nRepo: ${p.repo}`;
-    },
-  },
-  {
-    keywords: ["project", "projects", "work", "built", "portfolio"],
+    keywords: ["project", "projects", "built", "portfolio"],
     answer: () =>
       `Shruti has built ${k.projects.length} main projects: ${k.projects
         .map((p) => p.name)
         .join(", ")}. Ask me about any one of them by name for details.`,
   },
   {
-    keywords: ["technology", "technologies", "tech stack", "language", "skills", "stack"],
+    keywords: ["technology", "technologies", "tech stack", "language", "skills", "tools", "tech", "stack"],
     answer: () =>
       `Shruti works with: Programming — ${k.skills.programming.join(", ")}. Frontend — ${k.skills.frontend.join(
         ", "
@@ -63,11 +60,11 @@ const rules: Rule[] = [
       )}. Tools — ${k.skills.tools.join(", ")}.`,
   },
   {
-    keywords: ["hackathon", "role", "achievement", "competition"],
+    keywords: ["experience", "hackathon", "role", "achievement", "competition"],
     answer: () => k.experience.map((e) => `${e.role}: ${e.details}`).join("\n\n"),
   },
   {
-    keywords: ["intern", "internship", "available", "availability", "hire", "job"],
+    keywords: ["intern", "internship", "internships", "available", "availability", "hire", "job"],
     answer: () =>
       `Yes — ${k.profile.availability.toLowerCase()} Best way to reach out is email: ${k.contact.email}.`,
   },
@@ -89,9 +86,9 @@ const rules: Rule[] = [
 export function getFallbackReply(message: string): string {
   const lower = message.toLowerCase();
   for (const rule of rules) {
-    if (rule.keywords.some((kw) => lower.includes(kw))) {
+    if (rule.keywords.some((kw) => (" " + lower.replace(/[^a-z0-9-]+/g, " ") + " ").includes(" " + kw + " "))) {
       return rule.answer();
     }
   }
-  return `I don't have advanced AI chat available right now (the assistant is running in limited fallback mode), but here's what I can tell you: Shruti is a 3rd-year B.Tech CS (AI/ML) student at Atria University, Bengaluru, ${k.profile.availability.toLowerCase()} Try asking about a specific project (e.g. "battery dashboard", "CampusConnect", "FAQ portal"), her skills, or how to contact her — or email her directly at ${k.contact.email}.`;
+  return `I can help with Shruti’s projects, skills, experience and availability. Try “What is TruthLens?” or reach her at ${k.contact.email}.`;
 }

@@ -11,16 +11,18 @@ interface Message {
   isError?: boolean;
 }
 
+function messageTime() { return Date.now(); }
+
 const WELCOME: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hey! I'm Shruti's AI assistant. Ask me about her projects, technical skills, or experience.",
-  timestamp: Date.now(),
+    "Hey! I'm Shruti's portfolio assistant. Ask me about her projects, technical skills, or experience.",
+  timestamp: messageTime(),
 };
 
 const SUGGESTED_QUESTIONS = [
-  "Tell me about Shruti's battery monitoring project.",
+  "How does TruthLens work?",
   "What technologies does she work with?",
   "What was her role in hackathons?",
   "Is she available for internships?",
@@ -67,7 +69,7 @@ export default function Chatbot() {
   const historyForApi = (): ChatTurn[] =>
     messages
       .filter((m) => m.id !== "welcome" && !m.isError)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_LEN) }));
 
   const submitMessage = async (text: string) => {
     const trimmed = text.trim();
@@ -77,7 +79,7 @@ export default function Chatbot() {
       id: makeId(),
       role: "user",
       content: trimmed.slice(0, MAX_LEN),
-      timestamp: Date.now(),
+      timestamp: messageTime(),
     };
     const history = historyForApi();
     setMessages((prev) => [...prev, userMsg]);
@@ -92,7 +94,7 @@ export default function Chatbot() {
           id: makeId(),
           role: "assistant",
           content: res.reply,
-          timestamp: Date.now(),
+          timestamp: messageTime(),
         },
       ]);
     } catch (err) {
@@ -104,7 +106,7 @@ export default function Chatbot() {
           id: makeId(),
           role: "assistant",
           content: msg,
-          timestamp: Date.now(),
+          timestamp: messageTime(),
           isError: true,
         },
       ]);
@@ -136,11 +138,11 @@ export default function Chatbot() {
       </button>
 
       <div
-        ref={panelRef}
+        ref={panelRef} inert={!open}
         className={`chatbot__panel ${open ? "chatbot__panel--open" : ""}`}
         role="dialog"
         aria-modal="false"
-        aria-label="Shruti's AI assistant chat"
+        aria-label="Shruti's portfolio assistant chat"
       >
         <div className="chatbot__header">
           <div className="chatbot__header-title">
@@ -148,8 +150,8 @@ export default function Chatbot() {
               <Sparkles size={16} />
             </span>
             <div>
-              <div className="chatbot__header-name">Shruti's AI Assistant</div>
-              <div className="chatbot__header-status">Ask me anything</div>
+              <div className="chatbot__header-name">Shruti's Portfolio Guide</div>
+              <div className="chatbot__header-status">Projects, skills & experience</div>
             </div>
           </div>
           <div className="chatbot__header-actions">

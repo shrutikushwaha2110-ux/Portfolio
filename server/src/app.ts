@@ -5,6 +5,7 @@ import { isAiConfigured } from "./services/claudeClient.js";
 
 export function createApp() {
   const app = express();
+  if (process.env.RENDER === "true") app.set("trust proxy", 1);
 
   const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
     .split(",")

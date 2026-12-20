@@ -24,6 +24,78 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+{
+  "id": "truthlens",
+  "name": "TruthLens",
+  "category": "Applied AI · Browser extension",
+  "github": "https://github.com/shrutikushwaha2110-ux/TruthLens",
+  "tech": [
+    "Python",
+    "FastAPI",
+    "Chrome Extensions",
+    "Computer Vision"
+  ],
+  "oneLiner": "Can you spot an AI-generated Short? TruthLens checks the video as it plays and explains when the evidence is mixed.",
+  "description": "A thumbnail can tell a different story from the video behind it. Compression also makes detection harder. TruthLens samples frames from YouTube Shorts and shows a verdict alongside the video.",
+  "size": "featured",
+  "accent": "dark",
+  "details": {
+    "problem": "A thumbnail can tell a different story from the video behind it. Compression also makes detection harder.",
+    "solution": "TruthLens samples frames from YouTube Shorts and shows a verdict alongside the video.",
+    "contribution": "The project connects frame analysis to a Chrome extension that explains the signals behind each label.",
+    "architecture": "Chrome extension → sampled frames → Python inference service → confidence badge",
+    "challenges": "When signals disagree, the badge can say “Unsure”. Confidence is capped at 95% to avoid presenting a prediction as proof."
+  },
+  "image": "images/projects/truth.jpg"
+},
+{
+  "id": "kyc",
+  "name": "KYC Pause",
+  "category": "Machine learning · Privacy",
+  "github": "https://github.com/shrutikushwaha2110-ux/kyc-pause",
+  "tech": [
+    "JavaScript",
+    "Naive Bayes",
+    "NLP"
+  ],
+  "oneLiner": "Check a suspicious bank SMS without sending the message to a server.",
+  "description": "Fake KYC reminders often use the same language as genuine bank messages. A browser classifier highlights the phrases that triggered a warning and suggests a safer next step.",
+  "size": "medium",
+  "accent": "cream",
+  "details": {
+    "problem": "Fake KYC reminders often use the same language as genuine bank messages.",
+    "solution": "A browser classifier highlights the phrases that triggered a warning and suggests a safer next step.",
+    "contribution": "The app combines a small text classifier with explicit rules for requests to share verification codes.",
+    "architecture": "Pasted SMS → local classifier → highlighted excerpts → suggested action",
+    "challenges": "The model was trained on 40 synthetic examples. Ambiguous messages get an “Unclear” label, and unrelated messages fall outside its scope."
+  },
+  "image": "images/projects/kyc.jpg",
+  "demo": "https://kyc-pause-gamma.vercel.app/"
+},
+{
+  "id": "faces",
+  "name": "Reading Faces",
+  "category": "Deep learning · Team research",
+  "github": "https://github.com/shrutikushwaha2110-ux/Facial-Expression-Recognition-CNN",
+  "tech": [
+    "Python",
+    "CNN",
+    "MobileNetV2",
+    "FER-2013"
+  ],
+  "oneLiner": "A custom CNN narrowly beat fine-tuned MobileNetV2 on seven facial expression labels.",
+  "description": "Would transfer learning outperform a purpose-built model on low-resolution facial images? Our Atria University team compared both models on FER-2013 using validation accuracy and macro F1.",
+  "size": "medium",
+  "accent": "dark",
+  "details": {
+    "problem": "Would transfer learning outperform a purpose-built model on low-resolution facial images?",
+    "solution": "Our Atria University team compared both models on FER-2013 using validation accuracy and macro F1.",
+    "contribution": "Group 3 at Atria University documented the training experiments and compared the two approaches.",
+    "architecture": "FER-2013 → preprocessing → CNN and MobileNetV2 → validation metrics",
+    "challenges": "The CNN reached 56.79% validation accuracy and 0.5429 macro F1. MobileNetV2 reached 56.32% and 0.5286. These results describe validation performance only."
+  },
+  "image": "images/projects/validation.svg"
+},
   {
     id: "battery-health",
     image: "images/projects/battery-dashboard.webp",
@@ -34,7 +106,7 @@ export const projects: Project[] = [
       "A full-stack monitoring system that ingests live battery telemetry, stores it in a MongoDB time-series collection, and surfaces it as live voltage/temperature graphs with threshold-based anomaly alerts and an auto-refreshing dashboard.",
     tech: ["Node.js", "Express", "MongoDB", "Mongoose", "React", "Chart.js", "Zustand", "JWT Auth"],
     github: "https://github.com/shrutikushwaha2110-ux/Battery-health-backend",
-    size: "featured",
+    size: "large",
     accent: "lime",
     details: {
       problem:
@@ -59,7 +131,7 @@ export const projects: Project[] = [
       "A multi-role campus platform for events, clubs and units: students browse and register for events and join clubs, club managers run their own club and events, and faculty/admin manage clubs, unit events and accounts — each with its own login, dashboard and permission rules enforced on both the client and the API.",
     tech: ["React 19", "TypeScript", "Vite", "Three.js", "Express", "SQLite", "Vitest"],
     github: "https://github.com/shrutikushwaha2110-ux/CAMPUS-CONNECT",
-    size: "large",
+    size: "medium",
     accent: "dark",
     details: {
       problem:
@@ -84,7 +156,7 @@ export const projects: Project[] = [
       "A FAQ and Q&A portal built for the Vicharanashala Internship Programme at IIT Ropar, combining a Next.js frontend (search, voice input, a community Q&A flow) with a Python RAG service that chunks and embeds source documents into ChromaDB and answers questions grounded in that content instead of a general-purpose model's guesses.",
     tech: ["Next.js", "TypeScript", "React", "MongoDB", "Python", "FastAPI", "ChromaDB", "Gemini Embeddings"],
     github: "https://github.com/shrutikushwaha2110-ux/c37",
-    size: "large",
+    size: "medium",
     accent: "cream",
     details: {
       problem:
@@ -97,56 +169,6 @@ export const projects: Project[] = [
         "Next.js 16 (App Router) + React 19 + TypeScript frontend with MongoDB for FAQ/community data, talking to a separate FastAPI + ChromaDB retrieval service that handles chunking, embedding and grounded answer generation.",
       challenges:
         "Chunking documents so each piece stays under the embedding model's hard token limit without cutting a sentence in half, and keeping retrieval answers grounded in the indexed content rather than letting the model fall back on general knowledge when the retrieved context is thin.",
-    },
-  },
-  {
-    id: "expenseflow",
-    image: "images/projects/expenseflow.webp",
-    name: "ExpenseFlow",
-    category: "Backend · REST API",
-    oneLiner: "A JWT-authenticated expense tracker API with categorised spending, monthly views and rate-limited endpoints.",
-    description:
-      "A RESTful backend for a personal expense tracker: register/login with hashed passwords and JWT sessions, full CRUD on categorised expenses, and monthly spend summaries, backed by MongoDB and protected with request rate limiting — served alongside a lightweight vanilla-JS single-page frontend.",
-    tech: ["Node.js", "Express", "MongoDB", "Mongoose", "JWT", "express-rate-limit"],
-    github: "https://github.com/shrutikushwaha2110-ux/BACKEND",
-    size: "medium",
-    accent: "dark",
-    details: {
-      problem:
-        "Most tutorial expense trackers skip the parts that make an API production-shaped: authentication, input validation, and protection against abuse.",
-      solution:
-        "An Express + MongoDB REST API with a dedicated auth flow (JWT issuing/verification middleware), Mongoose schemas for users and expenses, category-based filtering, and an `express-rate-limit` layer configured through environment variables so limits can be tuned per deployment without a code change.",
-      contribution:
-        "Built the complete backend — auth, models, controllers, rate limiting, error handling — and the vanilla JS/CSS frontend that consumes it.",
-      architecture:
-        "Express REST API (`controllers/`, `routes/`, `middleware/`, `models/`) over MongoDB via Mongoose, JWT bearer auth, a centralised error-handling middleware, and a static frontend (HTML/CSS/vanilla JS) calling the API directly.",
-      challenges:
-        "Structuring auth and validation as reusable middleware rather than duplicating checks in every controller, and tuning rate-limit windows so they stop abuse without throttling normal use.",
-    },
-  },
-  {
-    id: "rogue-tower",
-    image: "images/projects/rogue-tower.webp",
-    name: "Rogue Tower",
-    category: "Frontend · Game Dev",
-    oneLiner: "A dependency-free tower-defense game built on raw Canvas and vanilla JavaScript.",
-    description:
-      "A browser tower-defense game — place towers, they auto-target the nearest enemy in range, survive escalating waves — built with no frameworks or build step, just HTML5 Canvas and vanilla JS handling rendering, spawning, combat and input.",
-    tech: ["HTML5 Canvas", "JavaScript", "CSS"],
-    github: "https://github.com/shrutikushwaha2110-ux/Rogue-Tower",
-    size: "small",
-    accent: "lime",
-    details: {
-      problem:
-        "Wanted to practise real-time game logic — collision, targeting, spawning — without a framework doing the work.",
-      solution:
-        "A `<canvas>` render loop drives enemy movement along a fixed path, tower range/targeting (nearest enemy in radius), projectile collision, coin economy, and progressively harder waves, entirely in one `script.js` with no external libraries.",
-      contribution:
-        "Designed and implemented the entire game solo: rendering loop, combat/targeting logic, wave difficulty curve and UI/HUD.",
-      architecture:
-        "Static site — `index.html` + `style.css` + a single `script.js` handling the canvas render loop, game state and input, with no build tooling required.",
-      challenges:
-        "Keeping the targeting and collision checks cheap enough to run every frame as the number of towers and enemies grows, and tuning the wave difficulty curve so it ramps up without spiking unfairly.",
     },
   },
 ];

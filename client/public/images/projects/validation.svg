@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#20211e"/>
+<g font-family="Arial,sans-serif" fill="#faf9f2">
+<text x="52" y="65" font-size="18" letter-spacing="4" fill="#c8ff4d">FER-2013  /  07 CLASSES</text>
+<text x="52" y="133" font-size="50" font-weight="700">Validation accuracy</text>
+<path stroke="#44453f" stroke-width="24" d="M52 231H748 M52 338H748"/>
+<path stroke="#c8ff4d" stroke-width="24" d="M52 231h395.26"/>
+<path stroke="#faf9f2" stroke-width="24" d="M52 338h391.99"/>
+<g font-size="28"><text x="52" y="202">Custom CNN</text><text x="52" y="309">MobileNetV2</text>
+<g text-anchor="end"><text x="748" y="202">56.79%</text><text x="748" y="309">56.32%</text></g></g>
+<text x="52" y="411" font-size="19" fill="#ccc">Atria University   /   Group 3</text>
+</g></svg>

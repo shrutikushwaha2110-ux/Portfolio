@@ -1,5 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5174";
-
+import { getFallbackReply } from "../../../server/src/services/fallbackResponder";
+const API_BASE = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "") ||
+  (import.meta.env.DEV ? "http://localhost:5174" : "");
 export interface ChatTurn {
   role: "user" | "assistant";
   content: string;
@@ -17,29 +18,19 @@ export async function sendChatMessage(
   message: string,
   history: ChatTurn[]
 ): Promise<ChatResponse> {
-  let res: Response;
+  const local = (): ChatResponse => ({ reply: getFallbackReply(message), mode: "fallback" });
+  if (!API_BASE) return local();
   try {
-    res = await fetch(`${API_BASE}/api/chat`, {
+    const res = await fetch(`${API_BASE}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, history }),
+      body: JSON.stringify({ message, history: history.slice(-8) }),
+      signal: AbortSignal.timeout(9000),
     });
+    if (!res.ok) return local();
+    const data = await res.json();
+    return typeof data?.reply === "string" && data.reply.trim() ? data : local();
   } catch {
-    throw new ChatApiError(
-      "Couldn't reach the assistant backend. It may be offline — please try again shortly or email Shruti directly."
-    );
+    return local();
   }
-
-  if (!res.ok) {
-    let errMsg = "Something went wrong. Please try again.";
-    try {
-      const data = await res.json();
-      if (data?.error) errMsg = data.error;
-    } catch {
-      // ignore parse failure, use default message
-    }
-    throw new ChatApiError(errMsg);
-  }
-
-  return res.json();
 }

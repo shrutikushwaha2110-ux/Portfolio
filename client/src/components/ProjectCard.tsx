@@ -16,7 +16,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
           <img
             className="project-card__screenshot"
             src={`${import.meta.env.BASE_URL}${project.image}`}
-            alt={`${project.name} interface screenshot`}
+            alt={project.id === "faces" ? "Validation accuracy: CNN 56.79%, MobileNetV2 56.32%" : `${project.name} interface screenshot`}
             loading="lazy"
           />
         ) : (
@@ -42,6 +42,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
             View Project
             <ArrowUpRight size={16} />
           </button>
+          {project.demo && <a className="project-demo" target="_blank" rel="noreferrer" href={project.demo}>Try demo ↗</a>}
           <a
             href={project.github}
             target="_blank"

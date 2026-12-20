@@ -40,6 +40,41 @@ export const portfolioKnowledge = {
   },
 
   projects: [
+{
+  "name": "TruthLens",
+  "category": "Applied AI · Browser extension",
+  "repo": "https://github.com/shrutikushwaha2110-ux/TruthLens",
+  "tech": [
+    "Python",
+    "FastAPI",
+    "Chrome Extensions",
+    "Computer Vision"
+  ],
+  "summary": "A thumbnail can tell a different story from the video behind it. Compression also makes detection harder. TruthLens samples frames from YouTube Shorts and shows a verdict alongside the video. When signals disagree, the badge can say “Unsure”. Confidence is capped at 95% to avoid presenting a prediction as proof."
+},
+{
+  "name": "KYC Pause",
+  "category": "Machine learning · Privacy",
+  "repo": "https://github.com/shrutikushwaha2110-ux/kyc-pause",
+  "tech": [
+    "JavaScript",
+    "Naive Bayes",
+    "NLP"
+  ],
+  "summary": "Fake KYC reminders often use the same language as genuine bank messages. A browser classifier highlights the phrases that triggered a warning and suggests a safer next step. The model was trained on 40 synthetic examples. Ambiguous messages get an “Unclear” label, and unrelated messages fall outside its scope."
+},
+{
+  "name": "Reading Faces",
+  "category": "Deep learning · Team research",
+  "repo": "https://github.com/shrutikushwaha2110-ux/Facial-Expression-Recognition-CNN",
+  "tech": [
+    "Python",
+    "CNN",
+    "MobileNetV2",
+    "FER-2013"
+  ],
+  "summary": "Would transfer learning outperform a purpose-built model on low-resolution facial images? Our Atria University team compared both models on FER-2013 using validation accuracy and macro F1. The CNN reached 56.79% validation accuracy and 0.5429 macro F1. MobileNetV2 reached 56.32% and 0.5286. These results describe validation performance only."
+},
     {
       name: "Battery Health Monitoring Dashboard",
       category: "Full-stack, IoT data",
@@ -65,22 +100,6 @@ export const portfolioKnowledge = {
       summary:
         "An AI-powered FAQ portal built for the Vicharanashala Internship Programme at IIT Ropar. A Next.js + TypeScript frontend offers FAQ search (with fuzzy matching and voice input), an 'ask a question' flow with duplicate-question detection, and a community Q&A section with voting. A separate Python FastAPI service chunks source documents (sentence-aware, sized for the embedding model's token limit), embeds them with Gemini's embedding model, stores vectors in ChromaDB, and answers questions by retrieving the closest chunks and generating a grounded response. Shruti restructured the frontend's data layer onto React Query and Zustand, added several community/dashboard views, and optimized the RAG API integration.",
       tech: ["Next.js", "TypeScript", "React", "MongoDB", "Python", "FastAPI", "ChromaDB", "Gemini embeddings"],
-    },
-    {
-      name: "ExpenseFlow",
-      category: "Backend, REST API",
-      repo: "https://github.com/shrutikushwaha2110-ux/BACKEND",
-      summary:
-        "A JWT-authenticated expense tracker REST API: register/login with hashed passwords, full CRUD on categorised expenses, monthly spend views, and an express-rate-limit layer configured via environment variables. Served with a vanilla JS/CSS single-page frontend. Built end-to-end — auth, models, controllers, middleware — by Shruti.",
-      tech: ["Node.js", "Express", "MongoDB", "Mongoose", "JWT", "express-rate-limit"],
-    },
-    {
-      name: "Rogue Tower",
-      category: "Frontend, game dev",
-      repo: "https://github.com/shrutikushwaha2110-ux/Rogue-Tower",
-      summary:
-        "A browser tower-defense game built with plain HTML5 Canvas and vanilla JavaScript — no frameworks, no build step. Towers auto-target the nearest enemy in range; waves get progressively harder. Solo project practising real-time rendering-loop and collision/targeting logic.",
-      tech: ["HTML5 Canvas", "JavaScript", "CSS"],
     },
   ],
 

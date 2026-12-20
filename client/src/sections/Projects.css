@@ -91,3 +91,11 @@
     --tilt: 0deg;
   }
 }
+.project-card__actions { flex-wrap: wrap; }
+.project-demo { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+.project-filters { display:flex; flex-wrap:wrap; gap:8px; margin-top:26px }
+.project-filters button { font:inherit; font-size:14px; font-weight:600; padding:10px 16px; border:1px solid var(--color-charcoal); border-radius:40px; background:transparent; color:var(--color-charcoal); cursor:pointer }
+.project-filters button:hover { background:#c8ff4d }
+.project-filters button[aria-pressed=true] { background:var(--color-charcoal); color:#c8ff4d }
+.projects__grid > :last-child:nth-child(4) { grid-column:1/-1 }
+@media(max-width:600px){.project-filters button{padding:9px 12px}.project-card--featured .project-card__visual{aspect-ratio:16/9}}

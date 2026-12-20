@@ -37,8 +37,11 @@ export default function Projects() {
   const headerRef = useReveal<HTMLDivElement>();
   const gridRef = useReveal<HTMLDivElement>();
 
-  const featured = projects.find((p) => p.size === "featured");
-  const rest = projects.filter((p) => p.size !== "featured");
+  const [filter, setFilter] = useState("All work");
+  const visible = projects.filter(p => filter === "All work" ||
+    (filter === "AI & ML" ? ["truthlens", "kyc", "faces", "samagama-faq"] : ["battery-health", "campusconnect", "samagama-faq"]).includes(p.id));
+  const featured = visible.find((p) => p.size === "featured");
+  const rest = visible.filter((p) => p.size !== "featured");
   const speedBySize: Record<string, number> = { large: 0.05, medium: 0.09, small: 0.13 };
 
   return (
@@ -48,8 +51,12 @@ export default function Projects() {
           <span className="eyebrow projects__eyebrow">Selected Work</span>
           <h2 className="projects__heading">Things I've built.</h2>
           <p className="projects__subtitle">
-            A collection of experiments, systems, and products I've worked on.
+            Explore the decisions behind each build, browse the code or try KYC Pause with a sample message.
           </p>
+          <div className="project-filters" role="group" aria-label="Filter projects">
+            {["All work", "AI & ML", "Full-stack"].map(label =>
+              <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}</button>)}
+          </div>
         </div>
 
         <div ref={gridRef} className="projects__grid reveal-stagger">

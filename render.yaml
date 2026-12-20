@@ -7,11 +7,11 @@ services:
     runtime: node
     rootDir: server
     plan: free
-    buildCommand: npm install && npm run build
+    healthCheckPath: /health
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     envVars:
-      - key: ANTHROPIC_API_KEY
-        sync: false
+      # Set ANTHROPIC_API_KEY in Render for generative replies.
       - key: ANTHROPIC_MODEL
         value: claude-haiku-4-5-20251001
       - key: CORS_ORIGIN

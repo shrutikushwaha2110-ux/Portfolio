@@ -13,8 +13,8 @@ const INTRO_HOLD_MS = 3500;
 const SPLASH_FADE_MS = 700;
 
 export default function Hero() {
-  const [introDone, setIntroDone] = useState(false);
-  const [skipIntro, setSkipIntro] = useState(false);
+  const [skipIntro] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [introDone, setIntroDone] = useState(skipIntro);
   const [splashMounted, setSplashMounted] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
 
@@ -52,11 +52,6 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setSkipIntro(true);
-      setIntroDone(true);
-      return;
-    }
     const t = setTimeout(() => setIntroDone(true), INTRO_HOLD_MS);
     const onKey = () => setIntroDone(true);
     window.addEventListener("keydown", onKey);
@@ -117,8 +112,8 @@ export default function Hero() {
         </div>
 
         <p className="hero__subtitle hero__reveal">
-          I'm Shruti {"—"} an AI/ML enthusiast and developer building thoughtful digital
-          products, intelligent systems, and experiences that solve real problems.
+          I'm Shruti Kushwaha, a developer in Bengaluru. I build tools that help people
+          spot suspicious messages, question AI-generated videos and make sense of live data.
         </p>
 
         <div className="hero__actions hero__reveal">
