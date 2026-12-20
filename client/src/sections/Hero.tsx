@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, MapPin } from "lucide-react";
+import { ArrowDown, Download, MapPin } from "lucide-react";
 import HeroAvatar from "../components/HeroAvatar";
 import { profile, marqueeItems } from "../data/profile";
 import { handleMailtoClick } from "../lib/contactClick";
@@ -126,6 +126,14 @@ export default function Hero() {
             onClick={() => handleMailtoClick(profile.email)}
           >
             Let's Connect
+          </a>
+          <a
+            href={`${import.meta.env.BASE_URL}Shruti-Kushwaha-Resume.pdf`}
+            download="Shruti-Kushwaha-Resume.pdf"
+            className="btn btn-outline-dark"
+          >
+            <Download size={17} aria-hidden="true" />
+            Download résumé
           </a>
         </div>
 
