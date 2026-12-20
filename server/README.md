@@ -1,7 +1,7 @@
 # Portfolio API (backend)
 
 Small Express + TypeScript backend that powers the AI portfolio assistant on Shruti's
-portfolio site. It exposes one route, `POST /api/chat`, backed by the Anthropic Claude API,
+portfolio site. It exposes one route, `POST /api/chat`, backed by the Google Gemini API,
 with a keyword-based fallback when no API key is configured.
 
 ## Run locally
@@ -16,14 +16,14 @@ Check `http://localhost:5174/health` — it returns `{ "status": "ok", "aiConfig
 
 ## Environment variables
 
-See `.env.example`. Nothing is required to run — without `ANTHROPIC_API_KEY` the `/api/chat`
+See `.env.example`. Nothing is required to run — without `GEMINI_API_KEY` the `/api/chat`
 route still works, using keyword-based fallback answers from
 [`src/data/portfolioKnowledge.ts`](src/data/portfolioKnowledge.ts).
 
 | Variable | Required | Default | Notes |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | No | — | Real key enables AI-generated answers. |
-| `ANTHROPIC_MODEL` | No | `claude-haiku-4-5-20251001` | Any current Claude model id. |
+| `GEMINI_API_KEY` | No | — | Real key enables AI-generated answers. |
+| `GEMINI_MODEL` | No | `gemini-3.1-flash-lite` | Any current Gemini model id. |
 | `PORT` | No | `5174` | |
 | `CORS_ORIGIN` | No (default allows local dev) | `http://localhost:5173` | Comma-separated list of allowed origins. |
 
@@ -44,8 +44,8 @@ Response:
 ```json
 { "reply": "...", "mode": "ai" | "fallback", "degraded": true }
 ```
-`mode` is `"fallback"` when no API key is configured, or `"ai"` when Claude answered.
-`degraded: true` appears if the Anthropic API call failed and the response fell back to
+`mode` is `"fallback"` when no API key is configured, or `"ai"` when Gemini answered.
+`degraded: true` appears if the Gemini API call failed and the response fell back to
 keyword answers for that one message.
 
 ## Build & deploy
@@ -58,5 +58,5 @@ npm start        # node dist/index.js
 See the root [README](../README.md#backend--render-or-any-node-host) for full deployment
 instructions to Render, and [`render.yaml`](../render.yaml) for a ready blueprint.
 
-**Never commit `.env`.** `ANTHROPIC_API_KEY` should only ever live in your local `.env` (which
+**Never commit `.env`.** `GEMINI_API_KEY` should only ever live in your local `.env` (which
 is gitignored) or your hosting provider's environment variable settings.

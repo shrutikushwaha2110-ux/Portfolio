@@ -11,9 +11,9 @@ services:
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     envVars:
-      # Set ANTHROPIC_API_KEY in Render for generative replies.
-      - key: ANTHROPIC_MODEL
-        value: claude-haiku-4-5-20251001
+      # Set GEMINI_API_KEY in Render for generative replies.
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
       - key: CORS_ORIGIN
         value: https://shrutikushwaha2110-ux.github.io
       - key: PORT

@@ -9,6 +9,7 @@ interface Message {
   content: string;
   timestamp: number;
   isError?: boolean;
+  fallback?: boolean;
 }
 
 function messageTime() { return Date.now(); }
@@ -17,7 +18,7 @@ const WELCOME: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hey! I'm Shruti's portfolio assistant. Ask me about her projects, technical skills, or experience.",
+    "Ask me about Shruti’s projects, skills or experience. Google may use chats to improve Gemini. Please leave out private details.",
   timestamp: messageTime(),
 };
 
@@ -94,6 +95,7 @@ export default function Chatbot() {
           id: makeId(),
           role: "assistant",
           content: res.reply,
+          fallback: res.mode === "fallback",
           timestamp: messageTime(),
         },
       ]);
@@ -151,7 +153,7 @@ export default function Chatbot() {
             </span>
             <div>
               <div className="chatbot__header-name">Shruti's Portfolio Guide</div>
-              <div className="chatbot__header-status">Projects, skills & experience</div>
+              <div className="chatbot__header-status">{messages.at(-1)?.fallback ? "Portfolio FAQ" : "Projects, skills & experience"}</div>
             </div>
           </div>
           <div className="chatbot__header-actions">

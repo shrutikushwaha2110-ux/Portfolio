@@ -1,6 +1,6 @@
 import { portfolioKnowledge } from "../data/portfolioKnowledge.js";
 
-// Keyword-based fallback used when ANTHROPIC_API_KEY is not configured,
+// Keyword-based fallback used when GEMINI_API_KEY is not configured,
 // so the chat widget still gives useful answers without the AI backend.
 
 interface Rule {

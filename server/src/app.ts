@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import chatRouter from "./routes/chat.js";
-import { isAiConfigured } from "./services/claudeClient.js";
+import { isAiConfigured } from "./services/geminiClient.js";
 
 export function createApp() {
   const app = express();

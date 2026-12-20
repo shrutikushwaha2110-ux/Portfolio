@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import rateLimit from "express-rate-limit";
-import { askClaude, isAiConfigured, type ChatTurn } from "../services/claudeClient.js";
+import { askGemini, isAiConfigured, type ChatTurn } from "../services/geminiClient.js";
 import { buildSystemPrompt } from "../services/systemPrompt.js";
 import { getFallbackReply } from "../services/fallbackResponder.js";
 
@@ -58,10 +58,10 @@ router.post("/", chatRateLimiter, async (req: Request, res: Response) => {
     const turns: ChatTurn[] = [...priorTurns, { role: "user", content: message.trim() }];
 
     try {
-      const reply = await askClaude(systemPrompt, turns);
+      const reply = await askGemini(systemPrompt, turns);
       return res.json({ reply, mode: "ai" });
     } catch (aiError) {
-      console.error("[chat] Anthropic API error:", aiError);
+      console.error("[chat] Gemini API error:", aiError instanceof Error ? aiError.message : "unknown");
       const reply = getFallbackReply(message);
       return res.json({ reply, mode: "fallback", degraded: true });
     }
