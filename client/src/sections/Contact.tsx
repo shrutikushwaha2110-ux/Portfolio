@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Mail, Phone, ArrowUpRight, Copy, Check } from "lucide-react";
 import GithubMark from "../components/icons/GithubMark";
+import LinkedInMark from "../components/icons/LinkedInMark";
 import { profile } from "../data/profile";
 import { useReveal } from "../hooks/useReveal";
 import { handleMailtoClick, handleTelClick } from "../lib/contactClick";
@@ -99,6 +100,16 @@ export default function Contact() {
               </div>
               <ArrowUpRight size={18} className="contact__method-arrow" />
             </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact__method">
+              <div className="contact__method-icon">
+                <LinkedInMark size={20} />
+              </div>
+              <div>
+                <span className="contact__method-label">LinkedIn</span>
+                <span className="contact__method-value">Shruti Kushwaha</span>
+              </div>
+              <ArrowUpRight size={18} className="contact__method-arrow" />
+            </a>
           </div>
 
           <p className="contact__hint">
@@ -124,6 +135,10 @@ export default function Contact() {
             <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-outline-dark">
               <GithubMark size={16} />
               GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-outline-dark">
+              <LinkedInMark size={16} />
+              LinkedIn
             </a>
           </div>
         </div>

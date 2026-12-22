@@ -5,6 +5,7 @@ export const profile = {
   email: "shrutikushwaha2110@gmail.com",
   phone: "+91 9880462478",
   phoneHref: "tel:+919880462478",
+  linkedin: "https://www.linkedin.com/in/shruti-kushwaha-234b84318/",
   github: "https://github.com/shrutikushwaha2110-ux",
   education: {
     degree: "B.Tech in Computer Science (Digital Transformation — AI/ML)",
